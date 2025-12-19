@@ -1,0 +1,23 @@
+const config = {
+  type: "event",
+  name: "TelegramAlertWorkflow",
+  subscribes: ["telegram.poll"],
+  emits: ["Notification"],
+  flows: ["telegram-alert"]
+};
+const handler = async (_input, { logger, emit }) => {
+  logger.info("telegram.poll received - emitting Notification");
+  await emit({
+    topic: "Notification",
+    data: {
+      id: Date.now(),
+      text: "Test Telegram message",
+      channel: "test-channel"
+    }
+  });
+};
+export {
+  config,
+  handler
+};
+//# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiLi4vLi4vLi4vLi4vc3JjL3NlcnZpY2VzL3RlbGVncmFtQWxlcnQud29ya2Zsb3cuc3RlcC50cyJdLAogICJzb3VyY2VzQ29udGVudCI6IFsiLy8gQHRzLW5vY2hlY2tcbmltcG9ydCB7IEV2ZW50Q29uZmlnLCBIYW5kbGVycyB9IGZyb20gXCJtb3RpYVwiO1xuXG5leHBvcnQgY29uc3QgY29uZmlnOiBFdmVudENvbmZpZyA9IHtcbiAgdHlwZTogXCJldmVudFwiLFxuICBuYW1lOiBcIlRlbGVncmFtQWxlcnRXb3JrZmxvd1wiLFxuICBzdWJzY3JpYmVzOiBbXCJ0ZWxlZ3JhbS5wb2xsXCJdLFxuICBlbWl0czogW1wiTm90aWZpY2F0aW9uXCJdLFxuICBmbG93czogW1widGVsZWdyYW0tYWxlcnRcIl0sXG59O1xuXG5leHBvcnQgY29uc3QgaGFuZGxlcjogSGFuZGxlcnNbXCJUZWxlZ3JhbUFsZXJ0V29ya2Zsb3dcIl0gPSBhc3luYyAoXG4gIF9pbnB1dCxcbiAgeyBsb2dnZXIsIGVtaXQgfVxuKSA9PiB7XG4gIGxvZ2dlci5pbmZvKFwidGVsZWdyYW0ucG9sbCByZWNlaXZlZCAtIGVtaXR0aW5nIE5vdGlmaWNhdGlvblwiKTtcblxuICBhd2FpdCBlbWl0KHtcbiAgICB0b3BpYzogXCJOb3RpZmljYXRpb25cIixcbiAgICBkYXRhOiB7XG4gICAgICBpZDogRGF0ZS5ub3coKSxcbiAgICAgIHRleHQ6IFwiVGVzdCBUZWxlZ3JhbSBtZXNzYWdlXCIsXG4gICAgICBjaGFubmVsOiBcInRlc3QtY2hhbm5lbFwiLFxuICAgIH0sXG4gIH0pO1xufTtcbiJdLAogICJtYXBwaW5ncyI6ICJBQUdPLE1BQU0sU0FBc0I7QUFBQSxFQUNqQyxNQUFNO0FBQUEsRUFDTixNQUFNO0FBQUEsRUFDTixZQUFZLENBQUMsZUFBZTtBQUFBLEVBQzVCLE9BQU8sQ0FBQyxjQUFjO0FBQUEsRUFDdEIsT0FBTyxDQUFDLGdCQUFnQjtBQUMxQjtBQUVPLE1BQU0sVUFBNkMsT0FDeEQsUUFDQSxFQUFFLFFBQVEsS0FBSyxNQUNaO0FBQ0gsU0FBTyxLQUFLLGdEQUFnRDtBQUU1RCxRQUFNLEtBQUs7QUFBQSxJQUNULE9BQU87QUFBQSxJQUNQLE1BQU07QUFBQSxNQUNKLElBQUksS0FBSyxJQUFJO0FBQUEsTUFDYixNQUFNO0FBQUEsTUFDTixTQUFTO0FBQUEsSUFDWDtBQUFBLEVBQ0YsQ0FBQztBQUNIOyIsCiAgIm5hbWVzIjogW10KfQo=

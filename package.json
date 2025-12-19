@@ -1,0 +1,17 @@
+{
+  "name": "telegram-alert-engine",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "motia dev",
+    "build": "motia build",
+    "start": "motia start"
+  },
+  "dependencies": {
+    "motia": "latest",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  }
+}

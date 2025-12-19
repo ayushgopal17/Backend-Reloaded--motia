@@ -1,0 +1,16 @@
+const config = {
+  type: "cron",
+  name: "TelegramPoller",
+  cron: "*/1 * * * *",
+  flows: ["telegram-alert"],
+  emits: []
+  // 🔥 THIS LINE IS MANDATORY
+};
+const handler = async ({ logger }) => {
+  logger.info("TelegramPoller cron tick");
+};
+export {
+  config,
+  handler
+};
+//# sourceMappingURL=data:application/json;base64,ewogICJ2ZXJzaW9uIjogMywKICAic291cmNlcyI6IFsiLi4vLi4vLi4vLi4vc3JjL3NlcnZpY2VzL3RlbGVncmFtUG9sbGVyLmNyb24uc3RlcC50cyJdLAogICJzb3VyY2VzQ29udGVudCI6IFsiLy8gQHRzLW5vY2hlY2tcbmltcG9ydCB7IENyb25Db25maWcsIENyb25IYW5kbGVyIH0gZnJvbSBcIm1vdGlhXCI7XG5cbmV4cG9ydCBjb25zdCBjb25maWc6IENyb25Db25maWcgPSB7XG4gIHR5cGU6IFwiY3JvblwiLFxuICBuYW1lOiBcIlRlbGVncmFtUG9sbGVyXCIsXG4gIGNyb246IFwiKi8xICogKiAqICpcIixcbiAgZmxvd3M6IFtcInRlbGVncmFtLWFsZXJ0XCJdLFxuICBlbWl0czogW10sIC8vIFx1RDgzRFx1REQyNSBUSElTIExJTkUgSVMgTUFOREFUT1JZXG59O1xuXG5leHBvcnQgY29uc3QgaGFuZGxlcjogQ3JvbkhhbmRsZXIgPSBhc3luYyAoeyBsb2dnZXIgfSkgPT4ge1xuICBsb2dnZXIuaW5mbyhcIlRlbGVncmFtUG9sbGVyIGNyb24gdGlja1wiKTtcbn07XG4iXSwKICAibWFwcGluZ3MiOiAiQUFHTyxNQUFNLFNBQXFCO0FBQUEsRUFDaEMsTUFBTTtBQUFBLEVBQ04sTUFBTTtBQUFBLEVBQ04sTUFBTTtBQUFBLEVBQ04sT0FBTyxDQUFDLGdCQUFnQjtBQUFBLEVBQ3hCLE9BQU8sQ0FBQztBQUFBO0FBQ1Y7QUFFTyxNQUFNLFVBQXVCLE9BQU8sRUFBRSxPQUFPLE1BQU07QUFDeEQsU0FBTyxLQUFLLDBCQUEwQjtBQUN4QzsiLAogICJuYW1lcyI6IFtdCn0K

@@ -1,0 +1,19 @@
+[
+  {
+    "id": "telegram-alert",
+    "config": {
+      "src/services/telegramPoller.cron.step.ts": {
+        "x": 29,
+        "y": 0
+      },
+      "src/services/telegramAlert.workflow.step.ts": {
+        "x": 90,
+        "y": -78
+      },
+      "src/services/notification.event.step.ts": {
+        "x": 528,
+        "y": -19
+      }
+    }
+  }
+]
