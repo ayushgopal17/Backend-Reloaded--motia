@@ -1,26 +1,24 @@
 // @ts-nocheck
-import { EventConfig, Handlers } from "motia";
+import { WorkflowConfig, WorkflowHandler } from "motia";
 
-export const config: EventConfig = {
-  type: "event",
-  name: "TelegramAlertWorkflow",
-  subscribes: ["telegram.poll"],
-  emits: ["Notification"],
-  flows: ["telegram-alert"],
-};
-
-export const handler: Handlers["TelegramAlertWorkflow"] = async (
-  _input,
-  { logger, emit }
-) => {
-  logger.info("telegram.poll received - emitting Notification");
-
-  await emit({
-    topic: "Notification",
-    data: {
-      id: Date.now(),
-      text: "Test Telegram message",
-      channel: "test-channel",
+export const config: WorkflowConfig = {
+  type: "workflow",
+  name: "telegram-alert-workflow",
+  trigger: {
+    event: "telegram.poll",
+  },
+  steps: [
+    {
+      type: "job",
+      name: "fetchTelegramMessages", // 👈 THIS IS MISSING LINK
+      as: "telegramMessage",
     },
-  });
+    {
+      type: "event",
+      name: "Notification",
+      input: ({ telegramMessage }) => telegramMessage,
+    },
+  ],
 };
+
+export const handler: WorkflowHandler = async () => {};
